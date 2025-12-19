@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Usuarios - Admin</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+    <body>
+
+        <div th:replace="fragments/header :: header"></div>
+
+        <div class="container mt-4">
+            <h2 class="mb-3">Administración de Usuarios</h2>
+
+            <div th:if="${param.estado}" class="alert alert-info">Estado actualizado.</div>
+            <div th:if="${param.rol}" class="alert alert-success">Rol actualizado.</div>
+
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Cédula</th>
+                        <th>Rol</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="u : ${usuarios}">
+                        <td th:text="${u.id}"></td>
+                        <td th:text="${u.nombreCompleto}"></td>
+                        <td th:text="${u.correo}"></td>
+                        <td th:text="${u.cedula}"></td>
+
+                        <td>
+                            <span class="badge bg-secondary" th:text="${u.rol != null ? u.rol.nombre : 'SIN ROL'}"></span>
+                        </td>
+
+                        <td>
+                            <span th:if="${u.activo}" class="badge bg-success">Sí</span>
+                            <span th:if="${!u.activo}" class="badge bg-danger">No</span>
+                        </td>
+
+                        <td class="d-flex gap-2">
+                            <!-- Activar/Desactivar -->
+                            <a th:href="@{'/admin/usuarios/toggle/' + ${u.id}}"
+                               class="btn btn-warning btn-sm">
+                                <span th:text="${u.activo ? 'Desactivar' : 'Activar'}"></span>
+                            </a>
+
+                            <!-- Cambiar Rol -->
+                            <form th:action="@{/admin/usuarios/rol}" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="id" th:value="${u.id}"/>
+                                <select name="rol" class="form-select form-select-sm" style="width:150px;">
+                                    <option value="ROLE_USER" th:selected="${u.rol != null && u.rol.nombre == 'ROLE_USER'}">ROLE_USER</option>
+                                    <option value="ROLE_ADMIN" th:selected="${u.rol != null && u.rol.nombre == 'ROLE_ADMIN'}">ROLE_ADMIN</option>
+                                </select>
+                                <button class="btn btn-primary btn-sm">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="fragments/footer :: footer"></div>
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

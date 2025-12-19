@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Detalle Cotización</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+    <body>
+
+        <div th:replace="fragments/header :: header"></div>
+
+        <div class="container mt-4">
+            <h2 class="mb-3">Detalle de Cotización</h2>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="mb-3">Cliente</h5>
+                    <p><strong>Nombre:</strong> <span th:text="${c.nombreCliente}"></span></p>
+                    <p><strong>Correo:</strong> <span th:text="${c.correoCliente}"></span></p>
+                    <p><strong>Teléfono:</strong> <span th:text="${c.telefonoCliente}"></span></p>
+                    <p><strong>Fecha:</strong>
+                        <span th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+                    </p>
+
+                    <hr>
+
+                    <h5 class="mb-3">Vehículo</h5>
+                    <p th:if="${c.vehiculo != null}">
+                        <strong>Vehículo:</strong>
+                        <span th:text="${c.vehiculo.marca + ' ' + c.vehiculo.modelo}"></span><br>
+                        <strong>Tipo:</strong> <span th:text="${c.vehiculo.tipo}"></span><br>
+                        <strong>Año:</strong> <span th:text="${c.vehiculo.anio}"></span><br>
+                        <strong>Precio:</strong> ₡<span th:text="${c.vehiculo.precio}"></span>
+                    </p>
+                    <p th:if="${c.vehiculo == null}" class="text-muted">No hay vehículo asociado.</p>
+
+                    <hr>
+
+                    <h5 class="mb-3">Comentario</h5>
+                    <p th:text="${c.comentario != null ? c.comentario : 'Sin comentario'}"></p>
+
+                    <a href="/admin/cotizaciones" class="btn btn-secondary mt-3">Volver</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="fragments/footer :: footer"></div>
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

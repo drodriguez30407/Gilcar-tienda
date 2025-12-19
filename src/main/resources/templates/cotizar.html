@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cotizar - Gilcar</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-4" style="max-width: 700px;">
+
+    <h2 class="mb-3">Cotización</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title" th:text="${vehiculo.marca} + ' ' + ${vehiculo.modelo}"></h5>
+            <p class="card-text">
+                <strong>Año:</strong> <span th:text="${vehiculo.anio}"></span><br>
+                <strong>Tipo:</strong> <span th:text="${vehiculo.tipo}"></span><br>
+                <strong>Precio:</strong> ₡<span th:text="${vehiculo.precio}"></span>
+            </p>
+        </div>
+    </div>
+
+    <form th:action="@{/cotizar}" th:object="${cotizacion}" method="post">
+        <input type="hidden" name="vehiculoId" th:value="${vehiculo.id}"/>
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" th:field="*{nombreCliente}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" class="form-control" th:field="*{correoCliente}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input class="form-control" th:field="*{telefonoCliente}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Comentario</label>
+            <textarea class="form-control" th:field="*{comentario}" rows="4"></textarea>
+        </div>
+
+        <button class="btn btn-primary">Enviar Cotización</button>
+        <a href="/" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+</div>
+
+<script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

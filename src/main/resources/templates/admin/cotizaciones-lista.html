@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Cotizaciones - Admin</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+    <body>
+
+        <div th:replace="fragments/header :: header"></div>
+
+        <div class="container mt-4">
+            <h2 class="mb-3">Administración de Cotizaciones</h2>
+
+            <div th:if="${param.eliminado}" class="alert alert-danger">
+                Cotización eliminada.
+            </div>
+
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Vehículo</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="c : ${cotizaciones}">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.nombreCliente}"></td>
+                        <td th:text="${c.correoCliente}"></td>
+                        <td th:text="${c.telefonoCliente}"></td>
+
+                        <td th:text="${c.vehiculo != null ? (c.vehiculo.marca + ' ' + c.vehiculo.modelo) : 'N/A'}"></td>
+                        <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+
+                        <td>
+                            <a th:href="@{'/admin/cotizaciones/ver/' + ${c.id}}" class="btn btn-primary btn-sm">Ver</a>
+                            <a th:href="@{'/admin/cotizaciones/eliminar/' + ${c.id}}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar esta cotización?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="fragments/footer :: footer"></div>
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

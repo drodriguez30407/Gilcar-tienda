@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Gilcar - Inicio</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+
+    <body>
+
+        <!-- HEADER -->
+        <div th:replace="fragments/header :: header"></div>
+
+        <!-- CONTENIDO -->
+        <div class="container mt-4">
+
+            <h1 class="mb-4 text-center">Bienvenido a Gilcar</h1>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-4" th:each="v : ${vehiculos}">
+                    <div class="card h-100 shadow-sm">
+
+                        <img th:if="${v.imagenUrl != null}"
+                             th:src="${v.imagenUrl}"
+                             class="card-img-top"
+                             style="height: 200px; object-fit: cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${v.marca + ' ' + v.modelo}"></h5>
+
+                            <p class="card-text">
+                                <strong>Tipo:</strong> <span th:text="${v.tipo}"></span><br>
+                                <strong>Año:</strong> <span th:text="${v.anio}"></span><br>
+                                <strong>Precio:</strong> ₡<span th:text="${v.precio}"></span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div th:replace="fragments/footer :: footer"></div>
+
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title th:text="${titulo} + ' - Gilcar'">Listado de vehículos - Gilcar</title>
+
+        <!-- Bootstrap via WebJars -->
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+    <body>
+
+        <!-- Navbar sencilla (luego la podemos pasar a fragmento) -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">Gilcar</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/autos-nuevos">Autos Nuevos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/autos-usados">Autos Usados</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contactenos">Contáctenos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container my-4">
+
+            <h1 class="mb-3" th:text="${titulo}">Listado de Vehículos</h1>
+
+            <div th:if="${#lists.isEmpty(vehiculos)}">
+                <div class="alert alert-info">
+                    No hay vehículos para mostrar.
+                </div>
+            </div>
+
+            <div class="row" th:if="${!#lists.isEmpty(vehiculos)}">
+                <div class="col-md-4 mb-3" th:each="v : ${vehiculos}">
+                    <div class="card h-100">
+                        <!-- Aquí más adelante podríamos poner una imagen desde Firebase -->
+                        <img th:if="${v.imagenUrl != null}"
+                             th:src="${v.imagenUrl}"
+                             class="card-img-top"
+                             style="height: 200px; object-fit: cover;"
+                             alt="Imagen vehículo">
+
+
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${v.marca} + ' ' + ${v.modelo}">Marca Modelo</h5>
+                            <p class="card-text">
+                                <strong>Año:</strong> <span th:text="${v.anio}">2024</span><br>
+                                <strong>Estilo:</strong> <span th:text="${v.estilo}">Sedán</span><br>
+                                <strong>Combustible:</strong> <span th:text="${v.combustible}">Gasolina</span><br>
+                                <strong>Transmisión:</strong> <span th:text="${v.transmision}">Automática</span><br>
+                                <strong>Precio:</strong> ₡<span th:text="${v.precio}">0</span>
+                            </p>
+                            <a th:href="@{'/cotizar/' + ${v.id}}" class="btn btn-primary">Cotizar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="bg-dark text-white text-center py-3 mt-4">
+            gilcar.belen &nbsp; | &nbsp; Gilcar Belén &nbsp; | &nbsp; 8877-8753 &nbsp; |
+            &nbsp; gilcarbelen@gmail.com <br>
+            GIL CAR IMPORTACIONES S.A &copy; 2012 - 2025 Todos los derechos reservados
+        </footer>
+
+        <script src="/webjars/jquery/3.6.4/jquery.min.js"></script>
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

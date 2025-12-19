@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Vehículo - Gilcar</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+
+    <body>
+
+        <!-- HEADER -->
+        <div th:replace="fragments/header :: header"></div>
+
+        <!-- CONTENIDO -->
+        <div class="container mt-4">
+
+            <h2 class="mb-3" th:text="${vehiculo.id != null} ? 'Editar Vehículo' : 'Nuevo Vehículo'"></h2>
+
+            <form th:action="@{/admin/vehiculos/guardar}"
+                  th:object="${vehiculo}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label>Marca</label>
+                        <input class="form-control" th:field="*{marca}" required>
+                    </div>
+                    <div class="col">
+                        <label>Modelo</label>
+                        <input class="form-control" th:field="*{modelo}" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label>Tipo</label>
+                        <select class="form-control" th:field="*{tipo}">
+                            <option value="NUEVO">NUEVO</option>
+                            <option value="USADO">USADO</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Estilo</label>
+                        <input class="form-control" th:field="*{estilo}">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label>Combustible</label>
+                        <input class="form-control" th:field="*{combustible}">
+                    </div>
+                    <div class="col">
+                        <label>Transmisión</label>
+                        <input class="form-control" th:field="*{transmision}">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label>Año</label>
+                        <input type="number" class="form-control" th:field="*{anio}">
+                    </div>
+                    <div class="col">
+                        <label>Precio</label>
+                        <input type="number" class="form-control" th:field="*{precio}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Descripción</label>
+                    <textarea class="form-control" th:field="*{descripcion}"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Imagen del vehículo</label>
+                    <input type="file" name="imagen" class="form-control">
+                </div>
+
+                <div th:if="${vehiculo.imagenUrl != null}">
+                    <p class="mt-2"><strong>Imagen actual:</strong></p>
+                    <img th:src="${vehiculo.imagenUrl}" style="max-width: 250px;" class="img-thumbnail"/>
+                </div>
+
+                <button class="btn btn-primary">Guardar</button>
+                <a th:href="@{/admin/vehiculos}" class="btn btn-secondary">Cancelar</a>
+
+            </form>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div th:replace="fragments/footer :: footer"></div>
+
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

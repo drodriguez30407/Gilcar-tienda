@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gilcar</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Gilcar</a>
+    </div>
+</nav>
+
+<div class="container my-4" style="max-width: 400px;">
+    <h2 class="mb-3 text-center">Inicio de Sesión</h2>
+
+    <!-- Mensaje si viene con error -->
+    <div th:if="${param.error}" class="alert alert-danger">
+        Usuario o contraseña incorrectos.
+    </div>
+
+    <!-- Mensaje si viene de logout -->
+    <div th:if="${param.logout}" class="alert alert-success">
+        Has cerrado sesión correctamente.
+    </div>
+
+    <!-- IMPORTANTE: action /login, method POST, name="username" y name="password" -->
+    <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+            <label for="username" class="form-label">Correo</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+    </form>
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-4">
+    gilcar.belen &nbsp; | &nbsp; Gilcar Belén &nbsp; | &nbsp; 8877-8753 &nbsp; |
+    &nbsp; gilcarbelen@gmail.com <br>
+    GIL CAR IMPORTACIONES S.A &copy; 2012 - 2025 Todos los derechos reservados
+</footer>
+
+<script src="/webjars/jquery/3.6.4/jquery.min.js"></script>
+<script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

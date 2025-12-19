@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Administrar Vehículos - Gilcar</title>
+        <link rel="stylesheet" href="/webjars/bootstrap/5.2.3/css/bootstrap.min.css">
+    </head>
+
+    <body>
+
+        <!-- HEADER -->
+        <div th:replace="fragments/header :: header"></div>
+
+        <!-- CONTENIDO -->
+        <div class="container mt-4">
+
+            <h2 class="mb-3">Administración de Vehículos</h2>
+
+            <a href="/admin/vehiculos/nuevo" class="btn btn-success mb-3">+ Nuevo Vehículo</a>
+
+            <div th:if="${param.exito}" class="alert alert-success">
+                Vehículo guardado correctamente.
+            </div>
+
+            <div th:if="${param.eliminado}" class="alert alert-danger">
+                Vehículo eliminado.
+            </div>
+
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Tipo</th>
+                        <th>Año</th>
+                        <th>Precio</th>
+                        <th>Imagen</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="v : ${vehiculos}">
+                        <td th:text="${v.id}"></td>
+                        <td th:text="${v.marca}"></td>
+                        <td th:text="${v.modelo}"></td>
+                        <td th:text="${v.tipo}"></td>
+                        <td th:text="${v.anio}"></td>
+                        <td>₡<span th:text="${v.precio}"></span></td>
+
+                        <td>
+                            <img th:if="${v.imagenUrl != null}"
+                                 th:src="${v.imagenUrl}"
+                                 class="img-thumbnail"
+                                 style="width: 90px; height: 60px; object-fit: cover;"/>
+
+                            <span th:if="${v.imagenUrl == null}" class="text-muted">
+                                Sin imagen
+                            </span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{'/admin/vehiculos/editar/' + ${v.id}}"
+                               class="btn btn-primary btn-sm">
+                                Editar
+                            </a>
+
+                            <a th:href="@{'/admin/vehiculos/eliminar/' + ${v.id}}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar este vehículo?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div th:replace="fragments/footer :: footer"></div>
+
+        <script src="/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
